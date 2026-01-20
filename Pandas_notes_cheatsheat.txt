@@ -1,0 +1,151 @@
+======*******  Loading Data  ******=========
+pd.read_csv("file.csv")  ---> Load CSV files 
+pd.read_excel("file.xlxx")  ---> Load Excel files 
+pd.read_sql(query,connection) ---> Load from databases
+
+==> Interviewers expect you to know how to bring raw data into pandas.
+
+========****** Inspecting Data *****============
+df.head()   ---> First 5 rows 
+df.tail()   ---> Last  5 rows
+df.shape()  ---> Dimensions (rows and columns)
+df.info()   ---> Column types , null counts 
+df.describes()   ---> Summary stats(mean,std,min,max)
+
+==> Shows you understand how to quickly  get a feel for the dataset
+
+
+=======******Selecting and Filtering *******============
+df["col"] --> Select one column
+df[["col1","col2"]] ---> Select Multiple columns 
+df.loc[rows,cols] ---> Label based Selection 
+df.iloc[rows,cols] ---> Position based selection 
+df[df["col"]>100] ---> filter rows 
+
+==> Demonstrates control over slicing and filtering data 
+
+============*******Cleaning data******==================
+df.dropna ----> Remove missing values 
+df.fillna(value) ---> Replace missing values
+df.drop_duplicates() ----> Remove duplicates 
+df.rename(column={"old":"new"}) ---> Rename columns 
+
+==> Cleaning is a core EDA skill 
+==> Interviwer wants to see you can handle messy data 
+
+
+
+===========************Transforming Data ***********=============
+df["new_col"] = df["col1"] + df["col2"]     ---> Create new features 
+df.apply(func)   ---> Apply Custom function 
+df.astype("int")  --->  Change Data type 
+df.replace({"old":"new"})   ----> Relace values 
+df.assign() ---> Add new columns
+df.map() ---> Element wise transaformation 
+
+==> Shows you can engineer features and prepare data for analysis 
+
+
+============******** Summarizing and Grouping ********=============
+df["col"].value_counts() ---> Frequency  counts 
+df.groupby("col").mean() --->  Group by and aggregate 
+df.pivot_table(values = "col",index="group",columns = "category") ---> Pivot table 
+
+==> Grouping and aggregation are essesntial for finding insights 
+
+
+=============******* Merging and Joining ********===========
+pd.concat([df1,df2])  ----> Stack datasets 
+df1.merge(df2,on="key")  ---> SQL-style joins 
+df.joim(df2) ---> Join on index 
+
+===> Real datasets often come from multiple sources 
+
+
+============******** Exploring and Relationships *********============
+df.corr()  ---> Correlation matrix
+df.plot(kind="scatter",x="col1",y="col2")   ---> Quick Visualization 
+
+===> EDA is about spotting patterns and relationship
+
+
+==========*********** Time Series Functions *******==================
+pd.to_datetime() ---> Convert strings to datetime 
+df.resample("D").mean() ----> Resample time series 
+df.shift()  ---> Create lag Features 
+
+===>Handle temporal data like traffic,weather or sales 
+
+
+
+==============****** Useful Utilities ******========================
+df.sort_values()/df.sort_index()   ----> sort rows
+df.reset_index() / df.set_index() ----> Manage indices 
+df.melt() ---->  Reshape wide ----> long format 
+df.nunique()  ----> Count unique values 
+
+===> Reconstruct and organize data 
+
+
+
+
+
+
+Example : 
+import pandas as pd
+
+# Load
+df = pd.read_csv("sales.csv")
+
+# Inspect
+print(df.shape)
+print(df.info())
+print(df.describe())
+
+# Clean
+df = df.dropna(subset=["Revenue"])
+df["Date"] = pd.to_datetime(df["Date"])
+
+# Transform
+df["ProfitMargin"] = df["Profit"] / df["Revenue"]
+
+# Summarize
+print(df["Region"].value_counts())
+print(df.groupby("Region")["Revenue"].mean())
+
+# Explore
+print(df.corr())
+
+
+
+
+
+Reply in terview : 
+
+- Explain your process: 
+“I start with inspection (head, info), 
+then clean (dropna, fillna), 
+transform (apply, assign), 
+summarize (groupby, pivot_table), 
+and finally merge datasets (merge, concat).”
+
+- Show confidence: Mention you can handle missing values, categorical encoding, and time series with pandas.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
